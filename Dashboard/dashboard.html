@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IP Address Finder & Security Platform</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+
+
+<body>
+
+<div class="dashboard-layout">
+
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            🛡️ IP Address Finder
+        </div>
+
+
+        <nav>
+
+            <a href="dashboard.html"
+               class="active">
+
+                📊 Dashboard
+
+            </a>
+
+
+            <a href="network-scanner.html">
+
+                🔍 Network Scanner
+
+            </a>
+
+
+            <a href="dashboard.html#devices-section">
+
+                💻 Devices
+
+            </a>
+
+
+            <a href="dashboard.html#security-section">
+
+                🚨 Security Alerts
+
+            </a>
+
+         
+
+            <a href="dashboard.html#login-history-section">
+    🔐 Login History
+</a>
+
+
+            <a href="#">
+
+                ⚙️ Settings
+
+            </a>
+
+
+                        <a href="#" id="export-report-btn">
+                📄 Export Security Report
+            </a>
+            
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+                                                                            
+
+        <button
+            class="logout-btn"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+</div>
+
+
+
+
+        <!-- HEADER -->
+
+        <h1>
+            IP Address Finder & Security Platform
+        </h1>
+
+
+        <p>
+            Monitor authorized networks, discover devices,
+            and identify security events.
+        </p>
+
+
+
+        <!-- ==========================================
+             STATISTICS
+        =========================================== -->
+
+        <section class="stats-container">
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Total Devices
+                </h3>
+
+                <p id="total-devices">
+                    0
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Online
+                </h3>
+
+                <p id="online-devices">
+                    0
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Offline
+                </h3>
+
+                <p id="offline-devices">
+                    0
+                </p>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <h3>
+                    Unknown
+                </h3>
+
+                <p id="unknown-devices">
+                    0
+                </p>
+
+            </div>
+
+
+        </section>
+
+        <!-- ==========================================
+     DASHBOARD CHART
+========================================== -->
+
+<section class="security-section">
+
+    <h2>
+        📊 Device Status Overview
+    </h2>
+
+   <div style="height: 300px;">
+    <canvas id="device-status-chart"></canvas>
+</div>
+
+</section>
+
+
+
+        <!-- ==========================================
+             DEVICES
+        =========================================== -->
+
+        <section
+            class="devices-section"
+            id="devices-section">
+
+
+            <div class="section-header">
+
+
+                <h2>
+                    Discovered Devices
+                </h2>
+
+
+                <button id="refresh-btn">
+
+                    🔄 Refresh
+
+                </button>
+
+
+            </div>
+
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                IP Address
+                            </th>
+
+                            <th>
+                                MAC Address
+                            </th>
+
+                            <th>
+                                Hostname
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Last Seen
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody
+                        id="devices-table-body">
+
+
+                        <tr>
+
+                            <td colspan="7">
+
+                                Loading devices...
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+
+
+<!-- =====================================================
+     SECURITY ALERTS
+     ===================================================== -->
+
+<section
+    class="security-section"
+    id="security-section">
+
+    <div class="security-section-header">
+
+        <div>
+
+            <h2>
+                🚨 Security Alerts
+            </h2>
+
+            <p>
+                Recent security events detected on the network.
+            </p>
+
+        </div>
+
+        <span id="alert-count">
+            0 Alerts
+        </span>
+
+    </div>
+
+
+    <div id="security-alerts">
+
+        Loading security alerts...
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LOGIN HISTORY
+     ===================================================== -->
+
+<section
+    class="login-history-section"
+    id="login-history-section">
+
+    <div class="security-section-header">
+
+        <div>
+
+            <h2>
+                🔐 Login History
+            </h2>
+
+            <p>
+                Recent user login activity.
+            </p>
+
+        </div>
+
+        <span id="login-count">
+            0 Logins
+        </span>
+
+    </div>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        User
+                    </th>
+
+                    <th>
+                        Login Time
+                    </th>
+
+                    <th>
+                        IP Address
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="login-history-body">
+
+                <tr>
+
+                    <td colspan="4">
+                        Loading login history...
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- Dashboard JavaScript -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./dashboard.js"></script>
+</main>
+
+</div>
+
+</body>
+
+</html>

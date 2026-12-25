@@ -1,0 +1,240 @@
+/* ==========================================
+   IP ADDRESS FINDER — CYBERSECURITY LOGIN
+   ========================================== */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 32px 20px;
+    box-sizing: border-box;
+    color: #f8fafc;
+
+    /* Background image with a dark overlay */
+    background:
+        linear-gradient(
+            rgba(2, 8, 23, 0.45),
+            rgba(2, 8, 23, 0.65)
+        ),
+        url("../assets/Images/LOGIN PAGE.JPG") center center / cover no-repeat;
+}
+
+/* Subtle cyber grid */
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 140, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 140, 255, 0.055) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 25%,
+        black 80%,
+        transparent
+    );
+}
+
+/* Soft blue ambient glow */
+.login-container::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(0, 102, 255, 0.10);
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+/* Glass login card */
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 38px 36px 32px;
+    position: relative;
+    z-index: 1;
+
+    background: rgba(7, 20, 43, 0.88);
+    border: 1px solid rgba(43, 157, 255, 0.55);
+    border-radius: 20px;
+    box-shadow:
+        0 0 0 1px rgba(20, 100, 255, 0.08),
+        0 20px 70px rgba(0, 0, 0, 0.45),
+        0 0 45px rgba(0, 105, 255, 0.12);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(25px, 5vw, 31px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    color: #f8fbff;
+    text-shadow: 0 0 22px rgba(0, 140, 255, 0.20);
+}
+
+.login-header p {
+    margin: 0;
+    color: #9cc9f7;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Form spacing */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #e4efff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Email and password fields */
+.form-group input {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #29476d;
+    border-radius: 10px;
+    background: rgba(12, 31, 61, 0.92);
+    color: #f8fbff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #829bbd;
+}
+
+.form-group input:focus {
+    border-color: #20a5ff;
+    background: #10284b;
+    box-shadow:
+        0 0 0 3px rgba(0, 140, 255, 0.15),
+        0 0 22px rgba(0, 120, 255, 0.10);
+}
+
+/* Browser autofill */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f8fbff;
+    caret-color: #f8fbff;
+    -webkit-box-shadow: 0 0 0 1000px #102443 inset;
+    border: 1px solid #347bc5;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Login button */
+.login-button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    box-sizing: border-box;
+    padding: 13px 18px;
+    border: 1px solid rgba(93, 190, 255, 0.55);
+    border-radius: 10px;
+    background: linear-gradient(105deg, #078cf5, #0755f5);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 22px rgba(0, 94, 255, 0.22);
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.login-button:hover {
+    background: linear-gradient(105deg, #20a5ff, #1767ff);
+    box-shadow:
+        0 8px 28px rgba(0, 117, 255, 0.36),
+        0 0 18px rgba(0, 160, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #60c5ff;
+    outline-offset: 3px;
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Login loading and error message */
+#loginMessage {
+    min-height: 20px;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #93c5fd;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 20px 16px;
+    }
+
+    .login-card {
+        padding: 30px 23px 26px;
+        border-radius: 16px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .form-group input,
+    .login-button {
+        transition: none;
+    }
+
+    .login-button:hover {
+        transform: none;
+    }
+}

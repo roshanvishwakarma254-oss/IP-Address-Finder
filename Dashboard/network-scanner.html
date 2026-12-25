@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Network Scanner</title>
+
+    <link
+        rel="stylesheet"
+        href="./css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <main class="main-content">
+
+            <!-- =================================================
+                 PAGE HEADER
+                 ================================================= -->
+
+            <header class="scanner-page-header">
+
+                <div class="scanner-title-area">
+
+                    <div class="scanner-title-icon">
+                        🔎
+                    </div>
+
+                    <div>
+
+                        <h1>
+                            Network Scanner
+                        </h1>
+
+                        <p>
+                            Scan the authorized network and monitor
+                            connected devices.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="scanner-header-actions">
+
+                    <span class="connection-status">
+
+
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 NETWORK INFORMATION
+                 ================================================= -->
+
+            <section class="security-section network-info-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Network Information
+                        </h2>
+
+                    </div>
+
+                    <span class="network-active">
+                        ● Network Active
+                    </span>
+
+                </div>
+
+
+                <div class="network-info-grid">
+
+                    <div class="network-info-item">
+
+                        <span>
+                            Agent IP
+                        </span>
+
+                        <strong id="agent-ip">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="network-info-item">
+
+                        <span>
+                            Detected Network
+                        </span>
+
+                        <strong id="detected-network">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="network-info-item">
+
+                        <span>
+                            Last Scan
+                        </span>
+
+                        <strong id="last-scan">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SCAN RESULTS
+                 ================================================= -->
+
+            <section class="security-section scan-results-section">
+
+                <div class="scan-results-header">
+
+                    <div class="scan-results-header">
+
+    <div>
+
+        <h2>
+            Scan Results
+        </h2>
+                                                        
+    </div>
+
+    <div class="scan-results-actions">
+
+<button
+            id="scan-btn"
+            class="scan-button"
+        >
+            🔎 Scan Now 
+        </button>
+
+
+
+
+        <span
+            id="scanner-status"
+            class="scanner-status scan-complete"
+        >
+            ✓ Scan Complete
+        </span>
+
+        
+    </div>
+
+</div>
+
+                
+                <div class="scan-summary">
+
+                    <div class="scan-summary-item">
+
+                        <span>
+                            Devices Found
+                        </span>
+
+                        <strong id="devices-found">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DETECTED DEVICES
+                 ================================================= -->
+
+            <section class="security-section devices-section">
+
+                <div class="devices-header">
+
+                    <div>
+
+                        <h2>
+                            Detected Devices
+                        </h2>
+
+
+                    </div>
+
+
+                    <div class="device-search-wrapper">
+
+                        <span>
+                            🔍
+                        </span>
+
+                        <input
+                            type="text"
+                            id="device-search"
+                            placeholder="Search by IP or hostname..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    IP Address
+                                </th>
+
+                                <th>
+                                    Hostname
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Last Seen
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="scanner-devices-body">
+
+                            <tr>
+
+                                <td colspan="4">
+                                    No scan results yet.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="devices-footer">
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SECURITY MESSAGE
+                 ================================================= -->
+
+            <section class="security-section protection-section">
+
+                <div>
+
+                    <h2>
+                        🛡️ Stay Protected
+                    </h2>
+
+                    <p>
+                        Regular scans help detect unknown devices
+                        and potential threats early.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="dashboard.html"
+                    class="view-alerts-button"
+                >
+                    View Alerts
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="./js/network-scanner.js"></script>
+
+</body>
+
+</html>

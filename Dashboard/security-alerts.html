@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Alerts | IP Address Finder</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body {
+            background: #0b1220;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .alerts-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px 0;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* =========================
+           ALERT CARD
+        ========================= */
+
+        .alert-card {
+            background: #111c2e;
+            border: 1px solid #24344d;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.2s ease;
+        }
+
+        .alert-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .alert-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f8fafc;
+        }
+
+        .alert-time {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .alert-message {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .alert-ip {
+            color: #60a5fa;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           ALERT TYPES
+        ========================= */
+
+        .new-device {
+            border-left: 4px solid #22c55e;
+        }
+
+        .offline {
+            border-left: 4px solid #ef4444;
+        }
+
+        .unknown {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .ip-change {
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* =========================
+           APPROVE BUTTON
+        ========================= */
+
+        .approve-btn {
+            border: none;
+            background: #22c55e;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .approve-btn:hover {
+            background: #16a34a;
+            transform: translateY(-1px);
+        }
+
+        .approve-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* =========================
+           NO ALERTS
+        ========================= */
+
+        .no-alerts {
+            text-align: center;
+            padding: 50px;
+            color: #94a3b8;
+            background: #111c2e;
+            border: 1px solid #24344d;
+            border-radius: 12px;
+        }
+
+        /* =========================
+           ERROR
+        ========================= */
+
+        .error-message {
+            text-align: center;
+            padding: 50px;
+            color: #ef4444;
+            background: #111c2e;
+            border: 1px solid #24344d;
+            border-radius: 12px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .alert-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="alerts-container">
+
+        <!-- =========================
+             PAGE HEADER
+        ========================= -->
+
+        <div class="page-header">
+
+            <h1>🔔 Security Alerts</h1>
+
+            <p class="subtitle">
+                Monitor important security events on your local network
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             ALERT LIST
+        ========================= -->
+
+        <div id="alerts-list">
+
+            <div class="no-alerts">
+                Loading security alerts...
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /*
+         * ==========================================
+         * LOAD SECURITY ALERTS
+         * ==========================================
+         */
+
+        async function loadSecurityAlerts() {
+
+            const alertsList =
+                document.getElementById("alerts-list");
+
+            try {
+
+                const response = await fetch(
+                   "/api/security-alerts"
+                );
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load security alerts"
+                    );
+
+                }
+
+                const data = await response.json();
+
+                console.log(
+                    "Security alerts:",
+                    data
+                );
+
+
+                /*
+                 * Clear old alerts
+                 */
+
+                alertsList.innerHTML = "";
+
+
+                /*
+                 * No alerts
+                 */
+
+                if (
+                    !data.alerts ||
+                    data.alerts.length === 0
+                ) {
+
+                    alertsList.innerHTML = `
+                        <div class="no-alerts">
+                            ✅ No security alerts detected.
+                        </div>
+                    `;
+
+                    return;
+                }
+
+
+                /*
+                 * Display every alert
+                 */
+
+                data.alerts.forEach(function (alert) {
+
+                    const alertCard =
+                        document.createElement("div");
+
+
+                    /*
+                     * Decide alert color
+                     */
+
+                    let alertClass = "unknown";
+
+
+                    if (
+                        alert.alert_type ===
+                        "new-device"
+                    ) {
+
+                        alertClass = "new-device";
+
+                    }
+
+                    else if (
+                        alert.alert_type ===
+                        "offline"
+                    ) {
+
+                        alertClass = "offline";
+
+                    }
+
+                    else if (
+                        alert.alert_type ===
+                        "ip-change"
+                    ) {
+
+                        alertClass = "ip-change";
+
+                    }
+
+
+                    /*
+                     * Add classes
+                     */
+
+                    alertCard.className =
+                        "alert-card " +
+                        alertClass;
+
+
+                    /*
+                     * Create card
+                     */
+
+                    alertCard.innerHTML = `
+
+                        <div class="alert-header">
+
+                            <div class="alert-title">
+
+                                ⚠️
+                                ${alert.alert_type}
+
+                            </div>
+
+
+                            <div class="alert-time">
+
+                                ${alert.created_at}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="alert-message">
+
+                            ${alert.message}
+
+                        </div>
+
+
+                        <div class="alert-ip">
+
+                            IP Address:
+                            ${alert.ip || "Unknown"}
+
+                        </div>
+
+
+                        ${
+                            alert.ip
+                            ?
+                            `
+                            <button
+                                class="approve-btn"
+                                onclick="approveDevice('${alert.ip}')">
+
+                                ✅ Approve Device
+
+                            </button>
+                            `
+                            :
+                            ""
+                        }
+
+                    `;
+
+
+                    /*
+                     * Add card to page
+                     */
+
+                    alertsList.appendChild(
+                        alertCard
+                    );
+
+                });
+
+            }
+
+
+            /*
+             * ==================================
+             * ERROR
+             * ==================================
+             */
+
+            catch (error) {
+
+                console.error(
+                    "Security alerts error:",
+                    error
+                );
+
+
+                alertsList.innerHTML = `
+
+                    <div class="error-message">
+
+                        ❌ Unable to load security alerts.
+
+                        <br><br>
+
+                        Make sure the Flask server
+                        is running.
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        /*
+         * ==========================================
+         * APPROVE DEVICE
+         * ==========================================
+         */
+
+        async function approveDevice(ip) {
+
+            try {
+
+                const response = await fetch(
+
+                    "/api/devices/"
+                    +
+                    encodeURIComponent(ip)
+                    +
+                    "/approve",
+
+                    {
+                        method: "POST"
+                    }
+
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Approve response:",
+                    data
+                );
+
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message ||
+                        "Failed to approve device"
+                    );
+
+                    return;
+
+                }
+
+
+                /*
+                 * Success
+                 */
+
+                alert(
+                    "✅ Device approved successfully!"
+                );
+
+
+                /*
+                 * Refresh alerts
+                 */
+
+                await loadSecurityAlerts();
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Approve device error:",
+                    error
+                );
+
+
+                alert(
+                    "Unable to connect to server."
+                );
+
+            }
+
+        }
+
+
+        /*
+         * ==========================================
+         * INITIAL LOAD
+         * ==========================================
+         */
+
+        loadSecurityAlerts();
+
+
+        /*
+         * ==========================================
+         * AUTO REFRESH EVERY 5 SECONDS
+         * ==========================================
+         */
+
+        setInterval(
+            loadSecurityAlerts,
+            5000
+        );
+
+    </script>
+
+
+</body>
+
+</html>
